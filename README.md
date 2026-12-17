@@ -24,6 +24,8 @@ Open http://127.0.0.1:4173/unique-pieces/. Vite builds `dist/` with the `/unique
 
 The approved North Star (`design/north-star.png` in the local project) sets the composition and palette. Charcoal grain and warm cream give the photography room, hot pink echoes the CHLOE rug, and yellow marks actions and details. Oversized slanted Manrope type, painted strokes, a staggered photo strip and tight texture crops carry the editorial treatment into responsive HTML and CSS. On narrow screens the hero stacks and the collection remains swipeable.
 
+The chromatic refinement adds a seven-colour yarn-inspired palette to the hero lettering and selected words throughout the page. Keeping body copy cream makes the colour interruptions intentional rather than overwhelming. The hero is an independently layered composition: the existing CHLOE artwork in the foreground, with playful flower and abstract wave concepts behind it. The isolated materials still life introduces Custom Studio without distracting from the pricing and estimator, and the closing section repeats the two silhouettes to connect the page visually. The images use responsive positioning, preserved alpha and reduced-motion-aware parallax rather than circular masks or enlarged low-resolution crops.
+
 - The collection contains eight authentic photos and reel covers, including a rug photographed on location and a portrait in progress. The lightbox supports arrow keys and Escape and returns focus to the opening thumbnail.
 - The Custom Studio shows an illustration for name designs with heart, oval and rectangular shape preferences and independent lettering and background colours. Unique Pieces confirms shape availability. Other design types prompt customers to share a reference image in WhatsApp.
 - Each pricing row opens the Studio with the matching size and applies the required colour count for small rugs. The calculator uses integer cents for the reference total, 50% deposit and balance, formatted for South Africa. Bespoke and unlisted choices ask for a quote.
@@ -41,6 +43,7 @@ The original reference files remain in `design/` and `assets/` in the local proj
 | `heart-on-location`, `chloe-photo`, `blue-logo`, `corporate`, `refentse`, `portrait-in-progress`, `portrait`, `akhisu` | Authentic originals 02, 03, 04, 06, 11, 12, 16 and 19, converted to WebP in native and 240 px sizes. Photo 03 in the collection records the real rug. |
 | `trimming.webp`, `making.webp`, `kamo.webp` | Reel covers 13 and 18, and photo 05. The making and founder images are cropped to keep focus on the work and maker. |
 | `studio-yarn-detail.webp`, `hero-rug-detail.webp`, `yellow-detail.webp`, `pink-detail.webp`, `cream-detail.webp` | Texture crops from authentic images 16, 06, 11, 03 and 06. |
+| `art-flower.webp`, `art-wave.webp`, `art-studio.webp` | Original AI-generated decorative illustrations (transparent WebP). Prompts depict a cream-and-yellow tufted smiley flower, an organic multicoloured wave rug, and a still life of yarn, tufting cloth and a tufting tool. These are design inspiration, not verified Unique Pieces commissions or photographs of Kamo's own tools. They are deliberately excluded from the authentic collection. |
 | `charcoal.webp` | Procedural dark grain with softened tonal contrast. |
 
 ## Verification
@@ -53,6 +56,6 @@ npx playwright install chromium
 npm test
 ```
 
-Lint, type checking and the production build pass. Thirteen Playwright tests pass in Chromium against the built site under `/unique-pieces/`. Tests cover page bounds, image loading and browser errors at 360, 390, 768, 1024 and 1440 px. They also cover mobile navigation and touch targets, gallery keyboard controls and focus, all five price tiers and pricing shortcuts, deposit arithmetic, bespoke quotes, Studio shape and colour changes, slow image responses and WhatsApp draft encoding. Before-and-after captures across all five widths were reviewed locally.
+Lint, type checking and the production build pass. Fourteen Playwright tests cover the built site under `/unique-pieces/` in Chromium, including page bounds, image loading and browser errors at 360, 390, 768, 1024, 1440 and 1920 px. They also cover mobile navigation and touch targets, gallery keyboard controls and focus, all five price tiers and pricing shortcuts, deposit arithmetic, bespoke quotes, Studio shape and colour changes, slow image responses and WhatsApp draft encoding.
 
 The WhatsApp tests intercept the outbound destination and verify the draft URL. They do not send a message. Browser verification covers Chromium. Customers confirm current prices, portrait dimensions, availability, lead times and delivery terms with Unique Pieces. A real-device WhatsApp handoff check is pending.

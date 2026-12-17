@@ -115,7 +115,9 @@ function App() {
             </div>
           </div>
           <div className="hero-art" onPointerMove={moveHeroArt} onPointerLeave={resetHeroArt}>
-            <img src={media('chloe-1246.webp')} srcSet={`${media('chloe-640.webp')} 640w, ${media('chloe-1246.webp')} 1246w`} sizes="(max-width: 650px) 94vw, (max-width: 1050px) 54vw, 57vw" alt="CHLOE heart rug in hot pink with bold black lettering and two lighter pink hearts" width="1246" height="1136" fetchPriority="high" />
+            <img className="hero-flower" src={media('art-flower.webp')} alt="" width="700" height="658" decoding="async" />
+            <img className="hero-wave" src={media('art-wave.webp')} alt="" width="760" height="507" decoding="async" />
+            <img className="hero-chloe" src={media('chloe-1246.webp')} srcSet={`${media('chloe-640.webp')} 640w, ${media('chloe-1246.webp')} 1246w`} sizes="(max-width: 650px) 65vw, (max-width: 1050px) 41vw, 43vw" alt="CHLOE heart rug in hot pink with bold black lettering and two lighter pink hearts" width="1246" height="1136" fetchPriority="high" />
           </div>
         </section>
 
@@ -162,6 +164,8 @@ function App() {
         </section>
 
         <section className="closing" aria-labelledby="closing-title">
+          <img className="closing-art closing-art-left" src={media('art-wave.webp')} alt="" width="760" height="507" loading="lazy" decoding="async" />
+          <img className="closing-art closing-art-right" src={media('art-flower.webp')} alt="" width="700" height="658" loading="lazy" decoding="async" />
           <div className="shell closing-content">
             <h2 id="closing-title" aria-label="Let’s Create Something Unique">Let’s Create<br /> Something<br /> <span aria-hidden="true"><YarnLetters text="Unique" /></span></h2>
             <p>Have an idea? Let’s turn it into a statement piece for your home, office or studio.</p>

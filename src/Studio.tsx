@@ -1,5 +1,5 @@
 import { useRef, useState, type CSSProperties, type FormEvent } from 'react'
-import { designTypes, estimateFor, money, priceRows, sizes, whatsapp } from './content'
+import { designTypes, estimateFor, media, money, priceRows, sizes, whatsapp } from './content'
 import Icon from './Icon'
 
 const colours = [
@@ -108,10 +108,13 @@ export default function Studio() {
     <section id="studio" className="studio" aria-labelledby="studio-title">
       <div className="shell">
         <div className="studio-top">
-          <div className="studio-intro">
-            <h2 id="studio-title">Custom<br /><span className="yarn-lilac">Studio</span></h2>
-            <p>Bring your <span className="yarn-yellow">idea to life</span>. Choose a size, colours and style, and get an instant estimate.</p>
-            <a className="button button-cream" href="#rug-builder">Design Your Rug</a>
+          <div className="studio-feature">
+            <div className="studio-intro">
+              <h2 id="studio-title">Custom<br /><span className="yarn-lilac">Studio</span></h2>
+              <p>Bring your <span className="yarn-yellow">idea to life</span>. Choose a size, colours and style, and get an instant estimate.</p>
+              <a className="button button-cream" href="#rug-builder">Design Your Rug</a>
+            </div>
+            <img className="studio-art" src={media('art-studio.webp')} alt="" width="680" height="680" loading="lazy" decoding="async" />
           </div>
           <section className="pricing" id="pricing" aria-labelledby="pricing-title">
             <p className="eyebrow">Pricing</p>
