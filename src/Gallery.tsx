@@ -39,9 +39,9 @@ export default function Gallery() {
     <section className="collection shell" id="collection" aria-labelledby="collection-title">
       <div className="collection-intro">
         <h2 id="collection-title">The<br className="desktop-break" /> Collection</h2>
-        <p>A showcase of our custom rugs and wall art.</p>
+        <p>A showcase of our <span className="yarn-pink">custom rugs</span> and <span className="yarn-yellow">wall art</span>.</p>
         <div className="collection-actions">
-          <button type="button" className="text-action pink-line" onClick={() => rail.current?.querySelector('button')?.focus()}>
+          <button type="button" className="text-action pink-line yarn-blue" onClick={() => rail.current?.querySelector('button')?.focus()}>
             Explore the Gallery
           </button>
           <div className="gallery-controls" role="group" aria-label="Gallery scroll controls">

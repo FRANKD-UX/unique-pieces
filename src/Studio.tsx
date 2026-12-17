@@ -1,5 +1,5 @@
 import { useRef, useState, type CSSProperties, type FormEvent } from 'react'
-import { designTypes, estimateFor, media, money, priceRows, sizes, whatsapp } from './content'
+import { designTypes, estimateFor, money, priceRows, sizes, whatsapp } from './content'
 import Icon from './Icon'
 
 const colours = [
@@ -108,18 +108,10 @@ export default function Studio() {
     <section id="studio" className="studio" aria-labelledby="studio-title">
       <div className="shell">
         <div className="studio-top">
-          <div className="studio-feature">
-            <div className="studio-intro">
-              <h2 id="studio-title">Custom<br />Studio</h2>
-              <p>Bring your idea to life. Choose a size, colours and style, and get an instant estimate.</p>
-              <a className="button button-cream" href="#rug-builder">Design Your Rug</a>
-            </div>
-            <div className="studio-visual">
-              <span className="crown" aria-hidden="true"><svg viewBox="0 0 75 53"><path d="M5 45 15 6l13 27L48 11l-7 27 28-8-15 19"/></svg></span>
-              <div className="studio-photo">
-                <img src={media('studio-yarn-detail.webp')} width="239" height="215" alt="Close-up of warm red, brown and cream yarn in a tufted portrait" loading="lazy" />
-              </div>
-            </div>
+          <div className="studio-intro">
+            <h2 id="studio-title">Custom<br /><span className="yarn-lilac">Studio</span></h2>
+            <p>Bring your <span className="yarn-yellow">idea to life</span>. Choose a size, colours and style, and get an instant estimate.</p>
+            <a className="button button-cream" href="#rug-builder">Design Your Rug</a>
           </div>
           <section className="pricing" id="pricing" aria-labelledby="pricing-title">
             <p className="eyebrow">Pricing</p>

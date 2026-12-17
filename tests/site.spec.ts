@@ -3,7 +3,7 @@ import { expect, test } from '@playwright/test'
 const whatsapp = 'https://wa.me/27681842755'
 const digits = (value: string) => Number(value.replace(/[^0-9]/g, ''))
 
-for (const width of [360, 390, 768, 1024, 1440]) {
+for (const width of [360, 390, 768, 1024, 1440, 1920]) {
   test(`production layout and images at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 920 })
     const errors: string[] = []

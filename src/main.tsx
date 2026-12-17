@@ -1,4 +1,4 @@
-import { StrictMode, useRef, useState } from 'react'
+import { StrictMode, useRef, useState, type PointerEvent } from 'react'
 import { createRoot } from 'react-dom/client'
 import '@fontsource-variable/manrope/wght.css'
 import Gallery from './Gallery'
@@ -69,6 +69,31 @@ const orderSteps = [
   { icon: 'box', title: 'Receive Your Rug', description: 'Pay the balance on completion and arrange delivery.' },
 ]
 
+const yarnColours = ['pink', 'orange', 'yellow', 'lime', 'blue', 'lilac', 'cream']
+
+function YarnLetters({ text, start = 0 }: { text: string; start?: number }) {
+  let colourIndex = start
+  return [...text].map((letter, index) => (
+    /[A-Za-z]/.test(letter)
+      ? <span key={index} className={`yarn-${yarnColours[colourIndex++ % yarnColours.length]}`}>{letter}</span>
+      : letter
+  ))
+}
+
+function moveHeroArt(event: PointerEvent<HTMLDivElement>) {
+  if (event.pointerType !== 'mouse' || !window.matchMedia('(prefers-reduced-motion: no-preference) and (any-pointer: fine)').matches) return
+
+  const artwork = event.currentTarget
+  const bounds = artwork.getBoundingClientRect()
+  artwork.style.setProperty('--parallax-x', `${((event.clientX - bounds.left) / bounds.width - 0.5) * 18}px`)
+  artwork.style.setProperty('--parallax-y', `${((event.clientY - bounds.top) / bounds.height - 0.5) * 14}px`)
+}
+
+function resetHeroArt(event: PointerEvent<HTMLDivElement>) {
+  event.currentTarget.style.removeProperty('--parallax-x')
+  event.currentTarget.style.removeProperty('--parallax-y')
+}
+
 function App() {
   return (
     <>
@@ -78,18 +103,20 @@ function App() {
         <section className="hero shell" aria-labelledby="hero-title">
           <div className="hero-copy">
             <p className="eyebrow">Custom Rugs &amp; Wall Art</p>
-            <h1 id="hero-title"><span>Handmade.</span><span>Custom.</span><span>One of a Kind.</span></h1>
+            <h1 id="hero-title" aria-label="Handmade. Custom. One of a Kind.">
+              <span className="hero-line" aria-hidden="true"><YarnLetters text="Handmade." /></span>
+              <span className="hero-line" aria-hidden="true"><YarnLetters text="Custom." start={4} /></span>
+              <span className="hero-line" aria-hidden="true"><YarnLetters text="One of a Kind." start={2} /></span>
+            </h1>
             <p className="hero-description">Turn your name, logo, idea or favourite character into a unique rug for your home, office, studio or any space that deserves personality.</p>
             <div className="hero-actions">
               <a className="button button-cream" href="#rug-builder">Create Your Rug</a>
               <a className="button button-outline" href="#collection">View the Collection</a>
             </div>
           </div>
-          <div className="hero-art">
-            <svg className="rays" aria-hidden="true" viewBox="0 0 73 77"><path d="m4 62 31 9M16 21l28 27M47 4l17 32"/></svg>
+          <div className="hero-art" onPointerMove={moveHeroArt} onPointerLeave={resetHeroArt}>
             <img src={media('chloe-1246.webp')} srcSet={`${media('chloe-640.webp')} 640w, ${media('chloe-1246.webp')} 1246w`} sizes="(max-width: 650px) 94vw, (max-width: 1050px) 54vw, 57vw" alt="CHLOE heart rug in hot pink with bold black lettering and two lighter pink hearts" width="1246" height="1136" fetchPriority="high" />
           </div>
-          <div className="hero-edge" aria-hidden="true" />
         </section>
 
         <Gallery />
@@ -99,7 +126,7 @@ function App() {
           <img className="craft-main" src={media('making.webp')} width="360" height="287" alt="Kamo works on the black lettering of a pink rug" loading="lazy" />
           <div className="craft-copy">
             <p className="eyebrow">The Craftsmanship</p>
-            <h2 id="craft-title">From Yarn to Art</h2>
+            <h2 id="craft-title">From <span className="yarn-orange">Yarn</span> to <span className="yarn-pink">Art</span></h2>
             <p>Each piece is made by hand, starting with your idea. From shaping the design to trimming the yarn, the details make it yours.</p>
           </div>
           <div className="craft-details">
@@ -128,7 +155,7 @@ function App() {
           <img src={media('kamo.webp')} width="306" height="231" alt="Kamo Wynter, founder and maker behind Unique Pieces" loading="lazy" />
           <div>
             <p className="eyebrow">Established 2023</p>
-            <h2 id="about-title">Meet the Maker</h2>
+            <h2 id="about-title">Meet the <span className="yarn-lime">Maker</span></h2>
             <p className="maker-name">Kamo Wynter</p>
             <p>Kamo makes custom rugs and wall art for your home, office or studio.</p>
           </div>
@@ -136,7 +163,7 @@ function App() {
 
         <section className="closing" aria-labelledby="closing-title">
           <div className="shell closing-content">
-            <h2 id="closing-title">Let’s Create<br /> Something<br /> Unique<svg className="closing-rays" aria-hidden="true" viewBox="0 0 73 77"><path d="m4 62 31 9M16 21l28 27M47 4l17 32"/></svg></h2>
+            <h2 id="closing-title" aria-label="Let’s Create Something Unique">Let’s Create<br /> Something<br /> <span aria-hidden="true"><YarnLetters text="Unique" /></span></h2>
             <p>Have an idea? Let’s turn it into a statement piece for your home, office or studio.</p>
             <WhatsAppLink />
           </div>
