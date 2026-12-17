@@ -24,9 +24,9 @@ Open http://127.0.0.1:4173/unique-pieces/. Vite builds `dist/` with the `/unique
 
 The approved North Star (`design/north-star.png` in the local project) sets the composition and palette. Charcoal grain and warm cream give the photography room, hot pink echoes the CHLOE rug, and yellow marks actions and details. Oversized slanted Manrope type, painted strokes, a staggered photo strip and tight texture crops carry the editorial treatment into responsive HTML and CSS. On narrow screens the hero stacks and the collection remains swipeable.
 
-- The collection contains six authentic pieces. A keyboard-accessible lightbox identifies photo posts and reel covers, supports arrow keys and Escape, and returns focus to the opening thumbnail.
-- The Custom Studio collects the design, size, colour count, palette and optional details. Its name preview is a CSS illustration. Other design types prompt customers to share a reference image in WhatsApp.
-- The calculator uses integer cents for the reference total, 50% deposit and balance, formatted for South Africa. Bespoke and unlisted choices ask for a quote.
+- The collection contains eight authentic photos and reel covers, including a rug photographed on location and a portrait in progress. The lightbox supports arrow keys and Escape and returns focus to the opening thumbnail.
+- The Custom Studio shows an illustration for name designs with heart, oval and rectangular shape preferences and independent lettering and background colours. Unique Pieces confirms shape availability. Other design types prompt customers to share a reference image in WhatsApp.
+- Each pricing row opens the Studio with the matching size and applies the required colour count for small rugs. The calculator uses integer cents for the reference total, 50% deposit and balance, formatted for South Africa. Bespoke and unlisted choices ask for a quote.
 - The form builds an encoded WhatsApp draft for +27 68 184 2755. The customer reviews and sends it in WhatsApp. The site has no backend, accounts, tracking, payment form or client-side data persistence.
 - The mobile navigation supports Escape and visible focus. The site includes a skip link, labelled controls, live estimate announcements, descriptive image alternatives and reduced-motion support.
 
@@ -38,10 +38,10 @@ The original reference files remain in `design/` and `assets/` in the local proj
 | --- | --- |
 | `logo.webp`, `unique-pieces-mark.webp` | Original artwork extracted from `design/logo-reference.webp`. Cropped to the artwork, isolated as cream with an alpha mask and resized for the favicon. |
 | `chloe-640.webp`, `chloe-1246.webp` | Cropped and compressed from the supplied image-assisted CHLOE cutout, with transparency preserved for hero use. The local `assets/hero/PROVENANCE.md` records the cutout’s origin. |
-| `chloe-photo`, `blue-logo`, `corporate`, `refentse`, `portrait`, `akhisu` | Authentic originals 03, 04, 06, 11, 16 and 19, converted to WebP in native and 240 px sizes. Photo 03 in the collection records the real rug. |
+| `heart-on-location`, `chloe-photo`, `blue-logo`, `corporate`, `refentse`, `portrait-in-progress`, `portrait`, `akhisu` | Authentic originals 02, 03, 04, 06, 11, 12, 16 and 19, converted to WebP in native and 240 px sizes. Photo 03 in the collection records the real rug. |
 | `trimming.webp`, `making.webp`, `kamo.webp` | Reel covers 13 and 18, and photo 05. The making and founder images are cropped to keep focus on the work and maker. |
-| `rainbow-detail.webp`, `yellow-detail.webp`, `pink-detail.webp`, `cream-detail.webp` | Decorative crops from authentic images 11, 03 and 06. |
-| `charcoal.webp` | Procedural dark grain. |
+| `studio-yarn-detail.webp`, `hero-rug-detail.webp`, `yellow-detail.webp`, `pink-detail.webp`, `cream-detail.webp` | Texture crops from authentic images 16, 06, 11, 03 and 06. |
+| `charcoal.webp` | Procedural dark grain with softened tonal contrast. |
 
 ## Verification
 
@@ -53,6 +53,6 @@ npx playwright install chromium
 npm test
 ```
 
-Lint, type checking and the production build pass. Ten Playwright tests pass in Chromium against the built site under `/unique-pieces/`. Tests cover page bounds, image loading and browser errors at 360, 390, 768, 1024 and 1440 px. They also cover mobile navigation, keyboard and focus behaviour in the gallery, all five price tiers, deposit arithmetic, bespoke quotes, slow image responses and WhatsApp draft encoding for ampersands, accented text and emoji. Each width was visually reviewed.
+Lint, type checking and the production build pass. Thirteen Playwright tests pass in Chromium against the built site under `/unique-pieces/`. Tests cover page bounds, image loading and browser errors at 360, 390, 768, 1024 and 1440 px. They also cover mobile navigation and touch targets, gallery keyboard controls and focus, all five price tiers and pricing shortcuts, deposit arithmetic, bespoke quotes, Studio shape and colour changes, slow image responses and WhatsApp draft encoding. Before-and-after captures across all five widths were reviewed locally.
 
 The WhatsApp tests intercept the outbound destination and verify the draft URL. They do not send a message. Browser verification covers Chromium. Customers confirm current prices, portrait dimensions, availability, lead times and delivery terms with Unique Pieces. A real-device WhatsApp handoff check is pending.

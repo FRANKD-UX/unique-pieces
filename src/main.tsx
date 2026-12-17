@@ -4,7 +4,7 @@ import '@fontsource-variable/manrope/wght.css'
 import Gallery from './Gallery'
 import Studio from './Studio'
 import Icon from './Icon'
-import { instagram, media, tiktok, whatsapp } from './content'
+import { instagram, media, tiktok, whatsapp, whatsappNumber } from './content'
 import './styles.css'
 
 const nav = [
@@ -81,7 +81,7 @@ function App() {
             <h1 id="hero-title"><span>Handmade.</span><span>Custom.</span><span>One of a Kind.</span></h1>
             <p className="hero-description">Turn your name, logo, idea or favourite character into a unique rug for your home, office, studio or any space that deserves personality.</p>
             <div className="hero-actions">
-              <a className="button button-cream" href="#studio">Create Your Rug <Icon name="arrow" /></a>
+              <a className="button button-cream" href="#rug-builder">Create Your Rug</a>
               <a className="button button-outline" href="#collection">View the Collection</a>
             </div>
           </div>
@@ -96,16 +96,16 @@ function App() {
         <Studio />
 
         <section className="craft shell" aria-labelledby="craft-title">
-          <img className="craft-main" src={media('trimming.webp')} width="360" height="640" alt="A trimming tool passes over the pink CHLOE rug" loading="lazy" />
+          <img className="craft-main" src={media('making.webp')} width="360" height="287" alt="Kamo works on the black lettering of a pink rug" loading="lazy" />
           <div className="craft-copy">
             <p className="eyebrow">The Craftsmanship</p>
             <h2 id="craft-title">From Yarn to Art</h2>
             <p>Each piece is made by hand, starting with your idea. From shaping the design to trimming the yarn, the details make it yours.</p>
           </div>
           <div className="craft-details">
-            <img src={media('making.webp')} width="360" height="253" alt="Kamo working on a hot-pink rug" loading="lazy" />
+            <img src={media('trimming.webp')} width="360" height="640" alt="Clippers beside black lettering on a pink rug" loading="lazy" />
             <img src={media('pink-detail.webp')} width="228" height="169" alt="Close-up of the pink and black yarn on the CHLOE rug" loading="lazy" />
-            <img src={media('cream-detail.webp')} width="228" height="219" alt="Cream pile and blue yarn on a logo rug" loading="lazy" />
+            <img src={media('cream-detail.webp')} width="276" height="266" alt="Cream pile and blue yarn on a logo rug" loading="lazy" />
           </div>
         </section>
 
@@ -125,11 +125,12 @@ function App() {
         </section>
 
         <section className="about shell" id="about" aria-labelledby="about-title">
-          <img src={media('kamo.webp')} width="240" height="199" alt="Kamo Wynter, founder and maker behind Unique Pieces" loading="lazy" />
+          <img src={media('kamo.webp')} width="306" height="231" alt="Kamo Wynter, founder and maker behind Unique Pieces" loading="lazy" />
           <div>
             <p className="eyebrow">Established 2023</p>
             <h2 id="about-title">Meet the Maker</h2>
-            <p>Unique Pieces by Kamo Wynter makes custom rugs and wall art for your home, office or studio.</p>
+            <p className="maker-name">Kamo Wynter</p>
+            <p>Kamo makes custom rugs and wall art for your home, office or studio.</p>
           </div>
         </section>
 
@@ -142,7 +143,13 @@ function App() {
         </section>
       </main>
       <footer className="footer shell">
-        <small>Unique Pieces SA (PTY) LTD · By Kamo Wynter</small>
+        <div className="footer-identity">
+          <strong>Unique Pieces SA (PTY) LTD</strong>
+          <small>By Kamo Wynter</small>
+        </div>
+        <a className="footer-contact" href={whatsapp} target="_blank" rel="noopener noreferrer">
+          <Icon name="whatsapp" /> <span>WhatsApp <strong>{whatsappNumber}</strong></span>
+        </a>
         <SocialLinks />
       </footer>
     </>
