@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type ChangeEvent, type FormEvent } from 'react'
+import { useRef, useState, type FormEvent } from 'react'
 import { designTypes, estimateFor, media, money, priceRows, sizes, whatsapp } from './content'
 import Icon from './Icon'
 import ColourStudio from './ColourStudio'
@@ -10,10 +10,6 @@ const shapes = [
   { id: 'rectangle', label: 'Rectangle' },
   { id: 'custom', label: 'Custom' },
 ] as const
-
-type Reference = { file: File; url: string }
-const acceptedImages = ['image/jpeg', 'image/png', 'image/webp', 'image/gif']
-const maxReferenceBytes = 10 * 1024 * 1024
 
 export default function Studio() {
   const builder = useRef<HTMLFormElement>(null)
@@ -27,14 +23,6 @@ export default function Studio() {
   const [lettering, setLettering] = useState('')
   const [background, setBackground] = useState('')
   const [selected, setSelected] = useState<string[]>([])
-  const [reference, setReference] = useState<Reference | null>(null)
-  const [referenceMessage, setReferenceMessage] = useState('')
-  const referenceInput = useRef<HTMLInputElement>(null)
-
-  useEffect(() => {
-    const url = reference?.url
-    return () => { if (url) URL.revokeObjectURL(url) }
-  }, [reference])
 
   const isName = design === 'Name / text'
   const idea = ideas[design] ?? ''
@@ -76,42 +64,6 @@ export default function Studio() {
     setIdeas(previous => ({ ...previous, [design]: value }))
   }
 
-  function chooseReference(event: ChangeEvent<HTMLInputElement>) {
-    const file = event.currentTarget.files?.[0]
-    if (!file) return
-    if (!acceptedImages.includes(file.type) || file.size === 0 || file.size > maxReferenceBytes) {
-      setReference(null)
-      setReferenceMessage('Choose a JPG, PNG, GIF or WebP image up to 10 MB.')
-      event.currentTarget.value = ''
-      return
-    }
-    setReference({ file, url: URL.createObjectURL(file) })
-    const customShapeField = builder.current?.elements.namedItem('customShape') as HTMLTextAreaElement | null
-    customShapeField?.setCustomValidity('')
-    setReferenceMessage('')
-  }
-
-  function removeReference() {
-    setReference(null)
-    setReferenceMessage('')
-    if (referenceInput.current) referenceInput.current.value = ''
-  }
-
-  const canShareReference = reference !== null && typeof navigator.share === 'function' &&
-    typeof navigator.canShare === 'function' && navigator.canShare({ files: [reference.file] })
-
-  async function shareReference() {
-    if (!reference || !canShareReference) return
-    try {
-      await navigator.share({ files: [reference.file], text: 'Reference image for my Unique Pieces rug enquiry.' })
-      setReferenceMessage('If you shared the image to Unique Pieces, you can now send your enquiry details in WhatsApp.')
-    } catch (error) {
-      if (!(error instanceof DOMException && error.name === 'AbortError')) {
-        setReferenceMessage('Could not open sharing. Attach the image manually in your WhatsApp chat.')
-      }
-    }
-  }
-
   function enquire(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
     const ideaField = event.currentTarget.elements.namedItem('idea') as HTMLInputElement | HTMLTextAreaElement
@@ -121,8 +73,8 @@ export default function Studio() {
       return
     }
     const customShapeField = event.currentTarget.elements.namedItem('customShape') as HTMLTextAreaElement | null
-    if (shape === 'custom' && !shapeDescription.trim() && !reference && customShapeField) {
-      customShapeField.setCustomValidity('Describe your preferred shape or select a reference image.')
+    if (shape === 'custom' && !shapeDescription.trim() && customShapeField) {
+      customShapeField.setCustomValidity('Describe your preferred shape.')
       customShapeField.reportValidity()
       return
     }
@@ -145,7 +97,6 @@ export default function Studio() {
       `50% deposit: ${hasEstimate ? money(deposit) : 'To be confirmed'}`,
       `Remaining balance: ${hasEstimate ? money(total - deposit) : 'To be confirmed'}`,
       ...(notes ? [`Additional details: ${notes}`] : []),
-      ...(reference ? ['I have a reference image to attach in this chat.'] : !isName || shape === 'custom' ? ['I can attach a reference image in this chat.'] : []),
       '',
       'Please confirm pricing and lead time.',
     ].join('\n')
@@ -216,7 +167,7 @@ export default function Studio() {
                 </div>
                 <p className="fine-print" id="shape-note">Unique Pieces will confirm shape availability for your design.</p>
               </fieldset>
-              {shape === 'custom' && <label className="wide-field">Describe your custom shape <span className="optional">(or add a reference image)</span>
+              {shape === 'custom' && <label className="wide-field">Describe your custom shape
                 <textarea name="customShape" rows={3} maxLength={300} value={shapeDescription} placeholder="e.g. Follow the outline of my logo, with rounded edges" onChange={event => {
                   event.currentTarget.setCustomValidity('')
                   setShapeDescription(event.target.value)
@@ -236,30 +187,6 @@ export default function Studio() {
               <label className="wide-field">Additional details <span className="optional">(optional)</span>
                 <textarea name="notes" rows={2} maxLength={400} placeholder="Anything else we should know?" />
               </label>
-              <div className="reference-picker wide-field">
-                <h4>Reference image <span className="optional">(optional)</span></h4>
-                <p className="fine-print">Add a photo, sketch or logo to guide your enquiry. It stays on this device, not on our server.</p>
-                <label className="reference-select button button-outline"><Icon name="image" /> {reference ? 'Change image' : 'Choose image'}
-                  <input ref={referenceInput} className="sr-only" type="file" accept="image/jpeg,image/png,image/webp,image/gif" aria-label="Reference image" onChange={chooseReference} />
-                </label>
-                {reference && <div className="reference-selected">
-                  <img src={reference.url} alt="Selected reference image" onError={() => {
-                    removeReference()
-                    setReferenceMessage('That image could not be previewed. Try another image.')
-                  }} />
-                  <div>
-                    <p className="reference-name">{reference.file.name}</p>
-                    <p className="fine-print">Attach it in WhatsApp; it will not be carried over automatically.</p>
-                    <div className="reference-actions">
-                      {canShareReference && <button type="button" className="button button-outline" onClick={shareReference}>Share image</button>}
-                      <button type="button" className="button button-outline" onClick={removeReference}>Remove image</button>
-                    </div>
-                    {canShareReference && <p className="fine-print">Sharing opens your device’s share menu. Select WhatsApp and Unique Pieces.</p>}
-                  </div>
-                </div>}
-                {referenceMessage && <p className="fine-print" role="status">{referenceMessage}</p>}
-                <p className="fine-print">Attach a clear reference photo in WhatsApp after opening your enquiry. JPG, PNG, GIF or WebP, up to 10 MB.</p>
-              </div>
             </div>
           </div>
           <div className="builder-sidebar">
@@ -276,7 +203,7 @@ export default function Studio() {
                 <p className="fine-print">Unique Pieces confirms your final quote before you order.</p>
               </div>
               <button className="button button-cream whatsapp-button" type="submit"><Icon name="whatsapp" /> Enquire on WhatsApp</button>
-              <p className="fine-print">WhatsApp opens with your text draft. Review it, attach your reference image if you have one, then send.</p>
+              <p className="fine-print">WhatsApp opens with your draft. You can attach images directly in the chat before sending.</p>
             </div>
           </div>
         </form>

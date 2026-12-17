@@ -133,7 +133,7 @@ test('studio price tiers, deposit arithmetic and quote-only designs', async ({ p
     expect(amounts).toEqual([tier.total, tier.total / 2, tier.total / 2])
     expect(amounts[1] + amounts[2]).toBe(amounts[0])
   }
-  await expect(studio.getByText('Attach a clear reference photo', { exact: false })).toBeVisible()
+  await expect(studio.locator('input[type=file]')).toHaveCount(0)
   await studio.getByLabel('Design type').selectOption('Other / bespoke')
   await expect(studio.getByText('Request a quote')).toBeVisible()
   await expect(studio.getByText('Indicative total')).toHaveCount(0)
@@ -221,16 +221,12 @@ test('colour studio supports arbitrary shades, colour roles and custom shapes', 
   expect(await studio.locator('.role-colours').evaluate(el => el.scrollWidth <= el.clientWidth + 1)).toBe(true)
 })
 
-test('reference images remain local and can use native sharing when supported', async ({ page, context }) => {
+test('custom shape requires a description and enquiries do not require image uploads', async ({ page, context }) => {
   await context.route('https://wa.me/**', route => route.fulfill({ body: 'WhatsApp test destination' }))
-  await page.addInitScript(() => {
-    Object.defineProperty(navigator, 'canShare', { value: () => true })
-    Object.defineProperty(navigator, 'share', { value: async (data: ShareData) => {
-      ;(window as unknown as { sharedReference: string }).sharedReference = data.files?.[0]?.name ?? ''
-    } })
-  })
   await page.goto('./')
   const studio = page.getByRole('form', { name: 'Design your rug' })
+  await expect(studio.locator('input[type=file]')).toHaveCount(0)
+  await expect(studio.getByText('You can attach images directly in the chat', { exact: false })).toBeVisible()
   await studio.getByLabel('Design type').selectOption('Logo')
   await studio.getByLabel('Describe your idea').fill('A custom cloud logo')
   await studio.getByLabel('Rug size / category').selectOption('medium')
@@ -238,28 +234,17 @@ test('reference images remain local and can use native sharing when supported', 
   await studio.getByRole('radio', { name: 'Custom', exact: true }).check()
   const submit = studio.getByRole('button', { name: 'Enquire on WhatsApp' })
   await submit.click()
-  await expect(studio.getByLabel('Describe your custom shape')).toBeFocused()
-  const input = studio.getByLabel('Reference image', { exact: true })
-  await input.setInputFiles({ name: 'invalid.txt', mimeType: 'text/plain', buffer: Buffer.from('test') })
-  await expect(studio.getByText('Choose a JPG, PNG, GIF or WebP image up to 10 MB.')).toBeVisible()
-  await input.setInputFiles({ name: 'sample.png', mimeType: 'image/png', buffer: Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+aPskAAAAASUVORK5CYII=', 'base64') })
-  const photo = studio.getByRole('img', { name: 'Selected reference image' })
-  await expect(photo).toBeVisible()
-  await expect.poll(() => photo.evaluate(el => (el as HTMLImageElement).naturalWidth)).toBeGreaterThan(0)
-  await expect(photo).toHaveAttribute('src', /^blob:/)
-  await studio.getByRole('button', { name: 'Share image' }).click()
-  await expect.poll(() => page.evaluate(() => (window as unknown as { sharedReference: string }).sharedReference)).toBe('sample.png')
+  const shape = studio.getByLabel('Describe your custom shape')
+  await expect(shape).toBeFocused()
+  expect(await shape.evaluate(el => (el as HTMLTextAreaElement).validationMessage)).toBe('Describe your preferred shape.')
+  await shape.fill('Cloud-shaped outline')
   const [popup] = await Promise.all([page.waitForEvent('popup'), submit.click()])
   await popup.waitForLoadState()
   const message = new URL(popup.url()).searchParams.get('text')
   expect(message).toContain('Preferred shape: Custom')
-  expect(message).toContain('I have a reference image to attach in this chat.')
-  expect(message).not.toContain('sample.png')
-  expect(message).not.toContain('blob:')
+  expect(message).toContain('Custom shape details: Cloud-shaped outline')
+  expect(message).not.toContain('reference image')
   await popup.close()
-  await studio.getByRole('button', { name: 'Remove image' }).click()
-  await expect(photo).toHaveCount(0)
-  await expect(studio.getByRole('button', { name: 'Share image' })).toHaveCount(0)
 })
 
 test('mobile gallery, pricing and Studio controls provide 44px touch targets', async ({ page }) => {
@@ -325,7 +310,7 @@ test('studio validates and opens an encoded WhatsApp draft', async ({ page, cont
   const quoteMessage = new URL(quote.url()).searchParams.get('text')
   expect(quoteMessage).toContain('Indicative total: Request a quote')
   expect(quoteMessage).toContain('50% deposit: To be confirmed')
-  expect(quoteMessage).toContain('I can attach a reference image')
+  expect(quoteMessage).not.toContain('reference image')
   expect(quoteMessage).not.toContain('Preferred shape:')
 })
 

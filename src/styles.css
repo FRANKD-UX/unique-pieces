@@ -250,7 +250,7 @@ ul, ol { margin: 0; padding: 0; }
 .palette-actions .button { font-size: .8rem; padding-inline: .85rem; }
 .palette-actions .button:disabled { opacity: .46; cursor: not-allowed; }
 .selected-palette { margin-top: 16px; padding-top: 12px; border-top: 1px solid #82786d; }
-.selected-palette h4, .reference-picker h4 { margin: 0 0 8px; font-size: .94rem; font-weight: 850; }
+.selected-palette h4 { margin: 0 0 8px; font-size: .94rem; font-weight: 850; }
 .role-colours { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 175px), 1fr)); gap: 6px; margin-bottom: 9px; }
 .role-colour { display: flex; align-items: center; gap: 7px; padding: 6px; border: 1px solid #5c534d; border-radius: 9px; min-width: 0; }
 .role-chip, .palette-chip { flex: none; width: 25px; height: 25px; border: 1px solid #a89d92; border-radius: 6px; }
@@ -263,14 +263,6 @@ ul, ol { margin: 0; padding: 0; }
 .palette-list { display: flex; flex-wrap: wrap; gap: 5px; margin: 0 0 8px; padding: 0; list-style: none; }
 .palette-list li { display: flex; align-items: center; gap: 6px; padding-left: 6px; border: 1px solid #5c534d; border-radius: 8px; font-size: .75rem; font-variant-numeric: tabular-nums; }
 .selected-palette > .fine-print + .fine-print { margin-top: 5px; }
-.reference-picker { border: 1px dashed #92897d; border-radius: 12px; padding: 13px; min-width: 0; }
-.reference-select { position: relative; cursor: pointer; margin: 9px 0; }
-.reference-select:focus-within { outline: 3px solid var(--yellow); outline-offset: 4px; }
-.reference-selected { display: grid; grid-template-columns: 90px minmax(0, 1fr); align-items: start; gap: 10px; margin-bottom: 10px; }
-.reference-selected img { width: 90px; height: 90px; border: 1px solid #82786d; border-radius: 8px; object-fit: contain; background: #181717; }
-.reference-name { font-size: .82rem; font-weight: 800; overflow-wrap: anywhere; }
-.reference-actions { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0; }
-.reference-actions .button { font-size: .78rem; padding-inline: .75rem; }
 .estimate { margin: 0 0 14px; border-top: 1px solid #82786d; padding-top: 11px; }
 .estimate dl > div { display: flex; align-items: baseline; justify-content: space-between; gap: .4rem; padding-block: 3px; }
 .estimate dd { white-space: nowrap; font-weight: 850; }
